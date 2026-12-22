@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.mochiv2.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EntityRenderManagerMixin",
+    "CameraMixin",
+    "GameRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

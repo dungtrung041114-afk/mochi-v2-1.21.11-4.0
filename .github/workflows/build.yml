@@ -1,0 +1,28 @@
+name: Build Mochi V2 Mod Phase 4
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Build mod jar
+        run: ./gradlew build --no-daemon
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochi-v2-phase4-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "mochi",
+  "version": "${version}",
+  "name": "Mochi V2 (Awakened Dough)",
+  "description": "Trái Mochi V2 (Awakened Dough Fruit) từ Blox Fruits cho Minecraft Fabric.",
+  "authors": ["Mochi Team"],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": [
+    "mochi.mixins.json",
+    { "config": "mochi.client.mixins.json", "environment": "client" }
+  ],
+  "entrypoints": {
+    "main": ["com.mochiv2.MochiMod"],
+    "client": ["com.mochiv2.client.MochiClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
